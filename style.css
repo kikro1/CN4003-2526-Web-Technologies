@@ -1,0 +1,180 @@
+
+/* body{background-image:url('Background3.gif');} 		This adds the background to the pages */
+
+/* h1 {background-color:Green; text-align:Center;} 	Headings declared as H1 will be centered and Green */
+
+/* p {font-family:'Arial'; font-size:14px;color:blue;}	Paragraphs set as Arial, 14px, and Blue */
+	
+/* a:link {color:red;}    					Hyperlinks to be given Red color when not visited */
+	
+/* a:visited {color:green;} 				Hyperlinks to turn green once they are visited */
+
+
+
+/* =========================
+   Base
+   ========================= */
+
+:root{
+  --bg1: #0b1220;
+  --bg2: #0f1b2e;
+  --card: rgba(255,255,255,.08);
+  --card2: rgba(255,255,255,.12);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.72);
+  --accent: #3b82f6;
+  --accent2: #22c55e;
+  --danger: #ef4444;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+
+  /* This adds the background to the pages */
+  background-image: url('/DSCF6648.jpg');
+
+  background-size: fill;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* мягкое затемнение поверх гифки, чтобы текст читался */
+  position: relative;
+  padding: clamp(18px, 4vw, 48px);
+}
+
+
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(800px 400px at 15% 10%, rgba(59,130,246,.35), transparent 60%),
+    radial-gradient(700px 350px at 85% 10%, rgba(34,197,94,.25), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.62));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ограничим ширину контента, чтобы выглядело как “карточка” */
+body > *{
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1{
+  /* Headings declared as H1 will be centered and Green */
+  margin: 0 0 18px;
+  text-align: center;
+
+  /* красивый “бейдж” вместо просто зелёного прямоугольника */
+  background: linear-gradient(90deg, rgba(34,197,94,.95), rgba(59,130,246,.95));
+  color: white;
+  padding: clamp(14px, 3vw, 22px);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  letter-spacing: .2px;
+}
+
+blockquote{
+  margin: 0 0 18px;
+  padding: 18px 18px 18px 16px;
+  background: linear-gradient(180deg, var(--card), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.14);
+  border-left: 6px solid rgba(59,130,246,.9);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  color: var(--muted);
+}
+
+blockquote strong{
+  color: var(--text);
+}
+
+blockquote em{
+  color: rgba(255,255,255,.86);
+  font-style: italic;
+}
+
+p{
+  /* Paragraphs set as Arial, 14px, and Blue */
+  font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 16px;
+  color: rgba(255,255,255,.88);
+  margin: 0 0 18px;
+  background: linear-gradient(180deg, var(--card), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.12);
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.20);
+}
+
+.contect {
+  align-items: center;
+  
+  justify-content: center;
+}
+
+a{
+  text-decoration: none;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 8px;
+  outline: none;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+/* Hyperlinks to be given Red color when not visited */
+a:link{
+  color: #ffffff;
+  background: rgba(239,68,68,.18);
+  border: 1px solid rgba(239,68,68,.35);
+}
+
+/* Hyperlinks to turn green once they are visited */
+a:visited{
+  color: #ffffff;
+  background: rgba(34,197,94,.18);
+  border: 1px solid rgba(34,197,94,.35);
+}
+
+a:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0,0,0,.22);
+}
+
+a:focus-visible{
+  box-shadow: 0 0 0 4px rgba(59,130,246,.35);
+}
+
+img{
+  display: block;
+  width: min(500px, 100%);
+  height: auto; /* пусть сохраняет пропорции */
+  margin: 8px auto 0;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 18px 55px rgba(0,0,0,.35);
+}
+
+/* чуть мягче на маленьких экранах */
+@media (max-width: 520px){
+  blockquote, p{
+    padding: 14px;
+  }
+  h1{
+    border-radius: 14px;
+  }
+  img{
+    border-radius: 16px;
+  }
+}
